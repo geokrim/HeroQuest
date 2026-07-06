@@ -1,43 +1,43 @@
-# HeroQuest — Tactical Dungeon Crawler Engine
-A C-based, grid-driven game engine designed for procedural turn-based combat, hero progression, and tactical monster AI in a classic tabletop-inspired digital environment.
+# HeroQuest
 
+A turn-based dungeon-crawler game written in C, based on the HeroQuest board game. The player controls a party of heroes moving through a grid dungeon and fighting monsters controlled by the computer ("Zargon"). Built as a university project for a C / data structures course.
 
-## Overview
+## Gameplay
 
-HeroQuest is a comprehensive terminal-based dungeon crawler engine engineered to simulate high-stakes tactical combat. Leveraging a flexible grid architecture, the system manages complex interactions between multiple hero classes and procedurally generated monsters. Every aspect of the game—from life-point calculations and movement constraints to specialized attack patterns—is handled through a robust, memory-efficient C implementation.
+- A grid board made of walls, furniture, and open squares
+- Four hero types — Barbarian, Dwarf, Elf, and Wizard — each with its own health, movement range, and targeting rules
+- Monsters placed through the dungeon, with health that scales by difficulty
+- Three difficulty levels (Easy, Medium, Hard) that change how many monsters appear and how tough they are
+- Turn-based play that alternates between the player and the computer
+- Combat resolved with attack and defence dice rolls
+- Progression to deeper levels as the dungeon is cleared
 
+## Technical notes
 
-### Tactical Combat & Hero Classes
-Specialized hero archetypes: Barbarian, Dwarf, Elf, and Wizard
-Class-specific attack/defense dice logic and targeting parameters
-Real-time life-point tracking and level-up progression systems
-Multi-hero support for cooperative-style dungeon runs
+- Written in standard C
+- Uses a dynamically allocated 2D array for the board, and arrays of pointers for heroes and monsters
+- Manual memory management, with dedicated create and free routines for each structure
+- A command parser reads and acts on the player's input each turn
 
-### Adversarial AI (Zargon)
-Automated "Zargon" turn logic for computer-controlled monsters
-AI-driven movement and targeting for adaptive challenge
-Difficulty-scaled monster stats and encounter density per room
-Configurable difficulty modes: Easy, Medium, and Hard
+## Build and run
 
-### Dungeon Grid & Environment
-Dynamic 2D grid architecture with coordinate-based movement
-Environment management for walls, empty spaces, and furniture
-Robust collision detection and movement validation engine
-Level-based scaling with increasing complexity and monster strength
+Compile with GCC:
 
-### Core Engine Systems
-State-driven game loop for turn management (Player vs. AI)
-Memory-safe board initialization and destruction protocols
-Input processing for tactical commands (Move, Attack, etc.)
-Probability-based combat resolution using dice roll simulations
+```
+gcc Heroquest.c -o heroquest -lm
+```
 
-### Backend & Logic
-C (Standard) -> Core game engine and logic
-Structured Memory -> Pointers and nested structures for game state
-`math.h` -> Combat and movement probability calculations
-`time.h` -> Seed-based randomization for dice rolls and spawns
+Run:
 
-### UI & Interaction
-Terminal-based grid rendering with coordinate mapping
-Real-time status HUD for hero stats and encounter feedback
-Flexible command interface for in-game actions
+```
+./heroquest
+```
+
+## Files
+
+- `Heroquest.c` — game logic
+- `Heroquest.h` — data structures (board, hero, monster, game) and function declarations
+
+## Authors
+
+A two-person university project by Giorgos Krimitzakis and Giorgos Kritsidimas — University of the Peloponnese, Department of Informatics and Telecommunications.
